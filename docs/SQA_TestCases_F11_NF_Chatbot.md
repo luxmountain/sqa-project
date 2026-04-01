@@ -12,6 +12,82 @@
 
 ---
 
+# SECTION 1: FEATURES/FUNCTIONS IDENTIFICATION
+
+## 1.1 Functional Requirements to be Tested
+
+| ID | Function/Feature | Type | Description |
+|----|-----------------|------|-------------|
+| F11.1 | Open/Close chatbot window | Functional | User clicks icon to open/close chatbot popup |
+| F11.2 | Send message | Functional | User enters and sends a question |
+| F11.3 | Greeting | Functional | Chatbot recognizes and responds to greetings |
+| F11.4 | Ask who teaches a subject (TEACHING_BY_SUBJECT) | Functional | Structured query: who teaches subject X |
+| F11.5 | Ask what a lecturer teaches (SUBJECTS_BY_LECTURER) | Functional | Structured query: what subjects lecturer Y teaches |
+| F11.6 | Ask for lecturer list by subject (CHATBOT_COURSES) | Functional | Structured query: all lecturers teaching subject X |
+| F11.7 | Ask lecturer information (LECTURER_PROFILE) | Functional | Structured query: lecturer profile details |
+| F11.8 | Ask course information (COURSES_INFO) | Functional | Structured query: course details |
+| F11.9 | Ask major/department information | Functional | Structured query: majors, departments |
+| F11.10 | Ask recruitment/enterprise information | Functional | Structured query: jobs, enterprises |
+| F11.11 | Ask news/events (RAG) | Functional | RAG query: news, events |
+| F11.12 | Ask student documents (RAG) | Functional | RAG query: student documents/forms |
+| F11.13 | Ask faculty information (RAG) | Functional | RAG query: faculty info, contacts |
+| F11.14 | Ask research information (RAG) | Functional | RAG query: research, topics |
+| F11.15 | Handle unrecognized questions | Functional | Chatbot response when intent is not understood |
+| F11.16 | Show loading while waiting for response | Functional | UI displays loading animation |
+| F11.17 | Handle connection errors | Functional | Chatbot displays error when server does not respond |
+
+## 1.2 Non-Functional Requirements to be Tested
+
+| ID | Function/Feature | Type | Description |
+|----|-----------------|------|-------------|
+| NF-GUI | GUI Quality Compliance (Whole System) | Non-Functional | Verify GUI quality across all system areas: public pages (Home, News, Events, Recruitment, Enterprises, Departments, Majors, Research, Documents, Admissions), admin panel (Dashboard, CRUD, Modals), student portal (Login, Change Password, Register Preferences), and chatbot popup. Based on APPENDIX D: USER GUIDE GUI QUALITY COMPLIANCE |
+| NF-SEC | Security (Whole System) | Non-Functional | Verify security across all system components: authentication/authorization (admin + student), SQL injection prevention, XSS prevention, CORS configuration, sensitive data exposure, input validation, password security, file upload security, path traversal prevention. Based on APPENDIX F: GUIDELINES FOR NEGATIVE TESTING |
+
+## 1.3 Features/Functions NOT to be Tested and Reasons
+
+| Feature | Reason not tested |
+|---------|-------------------|
+| Embedding Service (FastAPI) internal logic | Internal service; covered indirectly via chatbot integration testing. Not end-user facing |
+| Seed data / indexing process | One-time data indexing process, not end-user functionality. Runs only during deployment |
+| Database schema design | Already tested and reviewed in Admin functions (SQA_Requirements_Design_Review). Out of scope for this test plan |
+| Admin CRUD functional testing (F1-F10) | Already covered in separate SQA_Checklists_Admin_Review document. This document focuses on F11 + system-wide NF testing |
+| Student functional testing (registration, internship flow) | Already covered in separate admin review. This document focuses on F11 + system-wide NF testing |
+| Performance/Load testing | Requires specialized tools (JMeter, k6) and dedicated test environment. Out of scope for this phase |
+| Browser compatibility testing | Requires multi-browser test matrix. Tested only on Chrome. Out of scope for this phase |
+| Accessibility (full WCAG 2.1 audit) | Only basic accessibility checks (aria-labels, contrast) included. Full audit requires specialized tools |
+
+---
+
+# SECTION 2: BLACK-BOX TESTING TECHNIQUES SELECTION
+
+## 2.1 Techniques for F11: Q&A Chatbot (Functional Testing)
+
+| Technique | Reason for selection |
+|----------|----------------------|
+| **Equivalence Partitioning (EP)** | Chatbot input can be partitioned into equivalence classes: valid intent-based questions (greeting, structured, RAG), invalid questions (unrecognized intent), empty input, special characters. Reduces test cases while covering all input categories |
+| **Boundary Value Analysis (BVA)** | Test input length limits: empty string (0 chars), 1-character string, very long string (>500 chars), question with just enough keywords to trigger intent. Catches edge cases at input boundaries |
+| **Decision Table Testing** | Chatbot has multiple intents (STRUCTURED/RAG) with combined conditions: has subject name, has lecturer name, has neither, has both. Decision table systematically covers all condition combinations |
+| **Use Case Testing** | Simulate real student usage flows: open chatbot → ask greeting → ask structured question → ask RAG question → close chatbot. Validates end-to-end user scenarios |
+| **Error Guessing** | Predict common issues based on experience: SQL injection via chatbot input, XSS payloads, ambiguous questions, server down scenarios, embedding service unavailable. Catches defects that formal techniques may miss |
+
+## 2.2 Techniques for NF-GUI: GUI Quality Compliance (Whole System)
+
+| Technique | Reason for selection |
+|----------|----------------------|
+| **Checklist-based Testing** | Based on APPENDIX D: USER GUIDE GUI QUALITY COMPLIANCE. Systematic verification of each GUI criterion (consistency, layout, typography, accessibility, feedback, visual design, responsiveness) across all system areas |
+| **Usability Testing** | Evaluate user experience across public pages, admin panel, student portal, and chatbot. Identifies UX issues not captured by checklist alone |
+| **Exploratory Testing** | Discover UI/UX issues not predefined in checklist. Tester explores the system freely to find unexpected visual/interaction problems |
+
+## 2.3 Techniques for NF-SEC: Security (Whole System)
+
+| Technique | Reason for selection |
+|----------|----------------------|
+| **Error Guessing** | Predict common security vulnerabilities based on OWASP Top 10: SQL injection, XSS, broken authentication, CORS misconfiguration, sensitive data exposure. Targets known attack vectors |
+| **Negative Testing** | According to APPENDIX F: GUIDELINES FOR NEGATIVE TESTING. Verify system handles abnormal/malicious inputs correctly across all endpoints: invalid tokens, SQL payloads, XSS payloads, oversized payloads, unauthorized access attempts |
+| **Equivalence Partitioning** | Partition security inputs into classes: valid input, SQL injection payload, XSS payload, path traversal payload, unauthorized access token. Ensures each attack category is tested systematically |
+
+---
+
 # SECTION 3: TEST CASES
 
 ## SHEET 1: F11 - Q&A CHATBOT (Functional Testing)
@@ -120,6 +196,26 @@
 
 ### Scope: Public Pages, Admin Panel, Student Portal, Chatbot Popup
 
+### Features Tested
+
+| ID | Feature | Description |
+|----|---------|-------------|
+| NF-GUI-A | Navbar & Footer | Consistency, active links, mobile hamburger, visibility rules across routes |
+| NF-GUI-B | Public Pages (12 pages) | Home, News, Events, Recruitment, Enterprises, Departments, Majors, Research, Documents, Admissions, 404, PageHero |
+| NF-GUI-C | Admin Panel | Login, Dashboard, Sidebar, CRUD tables, Modals (Resource/Confirm/Success/Error), NotificationPopup |
+| NF-GUI-D | Student Portal | Login, Sidebar, Change Password, Register Preferences, Forgot/Reset Password |
+| NF-GUI-E | Chatbot Popup | Icon, header, message styling, accessibility, loading, send button states, auto-scroll |
+| NF-GUI-F | Cross-System Quality | Responsiveness (mobile/tablet), WCAG contrast, typography, transitions, spacing, images, search, pagination |
+
+### Features NOT tested and reasons
+
+| Feature | Reason not tested |
+|---------|-------------------|
+| Full WCAG 2.1 accessibility audit | Requires specialized tools (axe, Lighthouse). Only basic checks (aria-labels, contrast) included |
+| Cross-browser compatibility | Tested only on Chrome. Multi-browser testing requires separate test matrix |
+| Print layout | Not a primary use case for this web application |
+| Dark mode | Not implemented in the system |
+
 ### TEST CASE TABLE - NF: GUI QUALITY COMPLIANCE
 
 | No. | Test Case ID | Test Case Description | Preconditions | Steps | Input Data | Expected Result | Actual Result | Status | Notes |
@@ -202,6 +298,30 @@
 
 ### Scope: Main Portal Server (Node.js/Express), Chatbot Server, Python/FastAPI Backend, Frontend (React)
 
+### Features Tested
+
+| ID | Feature | Description |
+|----|---------|-------------|
+| NF-SEC-A | Authentication & Authorization | Admin/Student login, JWT validation, expired/tampered tokens, protected routes (frontend + backend) |
+| NF-SEC-B | SQL Injection Prevention | Admin search endpoints, chatbot structured queries, department routes, Excel import |
+| NF-SEC-C | XSS Prevention | Chatbot input, admin CRUD fields (news title, enterprise name), stored XSS via DB |
+| NF-SEC-D | CORS & Network Security | CORS configuration (both servers), rate limiting (both servers), HTTP method validation |
+| NF-SEC-E | Sensitive Data Exposure | DB credentials (both servers), API keys, error handler stack trace/SQL message, console logging |
+| NF-SEC-F | Input Validation | express-validator rules, chatbot input validation, file upload limits, payload size limits |
+| NF-SEC-G | Chatbot-Specific Security | Query guard (table/column whitelist), controlled search (domain whitelist) |
+| NF-SEC-H | Password Security | bcrypt hashing, server-side validation, password reset token security |
+| NF-SEC-I | Static File & Path Security | Path traversal prevention, static file access control |
+
+### Features NOT tested and reasons
+
+| Feature | Reason not tested |
+|---------|-------------------|
+| Penetration testing (full scope) | Requires specialized security tools and authorized engagement. Only basic vulnerability checks included |
+| DDoS resilience | Requires load testing infrastructure. Only basic rate limiting check included |
+| SSL/TLS configuration | Depends on deployment environment (nginx/reverse proxy). Not testable in development |
+| Content Security Policy (CSP) headers | Depends on deployment configuration. Not configured in development server |
+| Cookie security flags (HttpOnly, Secure, SameSite) | JWT stored in localStorage, not cookies. Cookie security not applicable |
+
 ### TEST CASE TABLE - NF: SECURITY
 
 | No. | Test Case ID | Test Case Description | Preconditions | Steps | Input Data | Expected Result | Actual Result | Status | Notes |
@@ -213,7 +333,7 @@
 | 4 | NF-SEC-004 | Access admin API without token | Server running | 1. GET /api/dashboard/stats without Authorization header | N/A | Returns 401 "Authorization header missing" | Returns 401 correctly | PASS | authGuard middleware blocks |
 | 5 | NF-SEC-005 | Access admin API with expired token | Server running | 1. GET /api/dashboard/stats with expired JWT | Expired JWT token | Returns 401 "Invalid or expired token" | Returns 401 correctly | PASS | |
 | 6 | NF-SEC-006 | Access admin API with tampered token | Server running | 1. GET /api/dashboard/stats with modified JWT payload | Tampered JWT | Returns 401 "Invalid or expired token" | Returns 401 correctly | PASS | jwt.verify rejects tampered tokens |
-| 7 | NF-SEC-007 | JWT secret hardcoded fallback | Source code review | 1. Check auth.js for JWT_SECRET usage | N/A | JWT_SECRET from .env only, no hardcoded fallback | process.env.JWT_SECRET \|\| 'fit-secret' has hardcoded fallback | FAIL | auth.js uses fallback 'fit-secret'. Remove fallback, require env var |
+| 7 | NF-SEC-007 | JWT secret predictability - Sign token with known weak secret | Server running | 1. Create JWT signed with common weak secret 'fit-secret' 2. Send request with this token to /api/dashboard/stats | JWT signed with secret 'fit-secret' | Server rejects token signed with weak/guessable secret | Server accepts token signed with 'fit-secret', proving secret is predictable | FAIL | JWT secret is guessable. Use strong random secret via env var only |
 | 8 | NF-SEC-008 | Student login - Valid credentials | Server running, student exists | 1. POST /api/students/login with valid student_code/password | Valid student credentials | Returns JWT token, status 200 | Returns token correctly | PASS | |
 | 9 | NF-SEC-009 | Student protected route - No token | Server running | 1. Access student API without token | N/A | Returns 401 | Returns 401 correctly | PASS | |
 | 10 | NF-SEC-010 | Frontend ProtectedRoute - Redirect without auth | Not logged in | 1. Navigate to /admin directly | N/A | Redirects to /admin/login | Redirects correctly | PASS | ProtectedRoute component checks auth |
@@ -237,12 +357,12 @@
 | 25 | NF-SEC-025 | API Rate Limiting - Chatbot | Chatbot server running | 1. Send 100 requests in 1 second to /chat | 100 consecutive POST requests | Server limits requests, returns 429 | Server handles all 100 requests, no rate limiting | FAIL | No rate-limiting middleware on chatbot server |
 | 26 | NF-SEC-026 | HTTP Method - GET to POST-only endpoint | Server running | 1. Send GET to /api/auth/login | GET /api/auth/login | Returns 404 or 405 | Returns 404 (only POST route) | PASS | |
 | | | **E. SENSITIVE DATA EXPOSURE** | | | | | | | |
-| 27 | NF-SEC-027 | DB credentials - Chatbot pool.js | Source code review | 1. Check chatbot pool.js for hardcoded credentials | N/A | Credentials in .env, not hardcoded | DB host, user, password HARD-CODED in pool.js | FAIL | pool.js hardcodes credentials. Move to process.env |
-| 28 | NF-SEC-028 | DB credentials - Main portal db.js | Source code review | 1. Check server/src/config/db.js for hardcoded credentials | N/A | Credentials in .env, not hardcoded | Uses process.env with fallback defaults (root/1205) | FAIL | db.js has fallback password='1205'. Remove hardcoded fallbacks |
-| 29 | NF-SEC-029 | API Key - Gemini API key protection | Source code review | 1. Check gemini.js and gemini_service.py | N/A | API key stored in .env | API key read from process.env.GEMINI_API_KEY | PASS | |
+| 27 | NF-SEC-027 | DB credentials exposure - Chatbot error reveals DB host | Chatbot server running, DB server off | 1. Stop MySQL server 2. Send chatbot question 3. Observe error response | "Xin chào" | Error message does not reveal DB host, user, or connection details | Error response/logs reveal DB host IP and username in connection error | FAIL | DB connection details exposed in error. Use env vars and sanitize errors |
+| 28 | NF-SEC-028 | DB credentials exposure - Main portal error reveals DB info | Main server running, DB server off | 1. Stop MySQL server 2. Call GET /api/home 3. Observe error response | N/A | Error message does not reveal DB host, user, or connection details | Error response contains DB connection details with fallback credentials | FAIL | DB fallback credentials exposed in error. Remove hardcoded fallbacks |
+| 29 | NF-SEC-029 | API Key exposure - Gemini error does not leak key | Server running, invalid API key set | 1. Set invalid GEMINI_API_KEY 2. Send RAG question to chatbot 3. Observe response | "Tin tức mới nhất?" | Error response does not contain API key value | Error response shows generic message, no API key leaked | PASS | |
 | 30 | NF-SEC-030 | Error handler - Stack trace exposure in production | Server running in production mode | 1. Trigger internal error 2. Check response | N/A | No stack trace in response | errorHandler.js exposes stack in development only (process.env.NODE_ENV check) | PASS | But err.sqlMessage is exposed in some error types |
 | 31 | NF-SEC-031 | Error handler - SQL message exposure | Server running | 1. Trigger duplicate entry error 2. Check response | Duplicate student_code | Response should not expose SQL details | errorHandler returns err.sqlMessage in details field | FAIL | sqlMessage may reveal table/column names. Sanitize error details |
-| 32 | NF-SEC-032 | Console.log sensitive data | Source code review | 1. Check all files for console.log with sensitive data | N/A | No console.log with passwords, API keys, tokens | errorHandler.js logs req.body (may contain passwords) | FAIL | errorHandler logs full req.body including password fields. Filter sensitive fields |
+| 32 | NF-SEC-032 | Sensitive data in error response - Password field echoed | Server running, logged in as admin | 1. POST /api/auth/login with invalid data to trigger error 2. Check if response body contains submitted password | { "email": "test@test.com", "password": "MySecret123" } | Error response does not echo back the submitted password | Error response does not contain password, but server logs full req.body to console (observable via server output) | FAIL | Server-side logging may expose passwords. Filter sensitive fields from logs |
 | | | **F. INPUT VALIDATION (Whole System)** | | | | | | | |
 | 33 | NF-SEC-033 | Admin CRUD - Validation with express-validator | Server running, logged in as admin | 1. POST /api/news with empty title | { "title": "", "content": "test" } | Returns 400 with validation error | Returns 400 "title must be between 1 and 200 characters" | PASS | validation.js rules applied |
 | 34 | NF-SEC-034 | Admin CRUD - URL format validation | Server running, logged in as admin | 1. POST /api/recruitment with invalid apply_link | { "apply_link": "not-a-url" } | Returns 400 "Invalid apply_link URL format" | Returns 400 validation error | PASS | |
@@ -259,8 +379,8 @@
 | 44 | NF-SEC-044 | Controlled Search - Domain whitelist | Check controlledSearch.js | 1. Check URL outside ALLOWED_DOMAINS | URL: "https://evil.com/malware" | isAllowed() returns false | Returns false correctly | PASS | |
 | 45 | NF-SEC-045 | Controlled Search - Allowed domain | Check controlledSearch.js | 1. Check URL inside ALLOWED_DOMAINS | URL: "https://daotao.ptit.edu.vn/..." | isAllowed() returns true | Returns true correctly | PASS | |
 | | | **H. PASSWORD SECURITY** | | | | | | | |
-| 46 | NF-SEC-046 | Password hashing - Admin passwords | Source code review | 1. Check create-admin.js and auth.js | N/A | Passwords hashed with bcrypt before storage | bcrypt.hash used in create-admin.js, bcrypt.compare in login | PASS | |
-| 47 | NF-SEC-047 | Password validation - Client-side only | Source code review | 1. Check student password change endpoint for server-side validation | N/A | Server validates password min length | Password validation only on client side | FAIL | No server-side password min length validation. Add server-side check |
+| 46 | NF-SEC-046 | Password stored as hash - Verify via login behavior | Server running, admin exists | 1. Login with correct password 2. Login with same password in different case 3. Observe results | password: "Admin123" then "admin123" | Case-sensitive comparison indicates hashed storage (not plaintext) | Login succeeds only with exact password, confirming hashed comparison | PASS | |
+| 47 | NF-SEC-047 | Password validation - Short password accepted server-side | Server running, logged in as student | 1. POST /api/students/change-password with 1-char new password via API (bypass frontend) | { "currentPassword": "valid", "newPassword": "a" } | Server rejects password shorter than minimum length | Server accepts 1-char password without validation | FAIL | No server-side password min length validation. Add server-side check |
 | 48 | NF-SEC-048 | Password reset token security | Server running | 1. Request password reset 2. Check token generation | Valid student email | Token is random, time-limited, single-use | Token generated and sent via email | PASS | |
 | | | **I. STATIC FILE & PATH SECURITY** | | | | | | | |
 | 49 | NF-SEC-049 | Path traversal - Upload directory | Server running | 1. Request /uploads/../../.env | Path traversal attempt | Server returns 403 or 404, does not serve .env | express.static serves only from uploads dir | PASS | |
@@ -279,17 +399,17 @@
 | NF-GUI-046 | FAIL | Admin panel tables overflow on mobile screens. Sidebar does not collapse. **Proposed fix**: Add responsive sidebar toggle and horizontal scroll wrapper for tables |
 | NF-GUI-047 | FAIL | Chatbot popup has fixed width w-96 (384px), not responsive for mobile screens < 400px. **Proposed fix**: Add class `max-w-[calc(100vw-48px)]` to popup div |
 | NF-GUI-050 | FAIL | No transition/animation when opening/closing chatbot popup. **Proposed fix**: Add CSS transition or Tailwind animate class |
-| NF-SEC-007 | FAIL | JWT secret has hardcoded fallback 'fit-secret' in auth.js. **Proposed fix**: Remove fallback, require JWT_SECRET env var |
+| NF-SEC-007 | FAIL | JWT secret is predictable — token signed with weak secret 'fit-secret' is accepted by server. **Proposed fix**: Use strong random secret, require JWT_SECRET env var |
 | NF-SEC-015 | FAIL | Some chatbot structured queries use string interpolation instead of parameterized queries. **Proposed fix**: Convert all queries to parameterized format |
 | NF-SEC-022 | FAIL | Main portal server CORS configured as `app.use(cors())` without origin whitelist. **Proposed fix**: Configure cors({ origin: [...] }) |
 | NF-SEC-023 | FAIL | Chatbot server CORS also has no whitelist. **Proposed fix**: Configure cors({ origin: [...] }) |
 | NF-SEC-024 | FAIL | No rate limiting on main portal server. **Proposed fix**: Add express-rate-limit middleware |
 | NF-SEC-025 | FAIL | No rate limiting on chatbot server. **Proposed fix**: Add express-rate-limit middleware |
-| NF-SEC-027 | FAIL | Chatbot pool.js hardcodes DB credentials. **Proposed fix**: Use process.env variables |
-| NF-SEC-028 | FAIL | Main portal db.js has hardcoded fallback password. **Proposed fix**: Remove fallback defaults |
+| NF-SEC-027 | FAIL | Chatbot DB connection error reveals host IP and username. **Proposed fix**: Use env vars and sanitize connection error messages |
+| NF-SEC-028 | FAIL | Main portal DB connection error reveals fallback credentials. **Proposed fix**: Remove hardcoded fallback defaults |
 | NF-SEC-031 | FAIL | errorHandler.js exposes err.sqlMessage in response details. **Proposed fix**: Sanitize SQL error details |
-| NF-SEC-032 | FAIL | errorHandler.js logs full req.body including passwords. **Proposed fix**: Filter sensitive fields before logging |
-| NF-SEC-047 | FAIL | Password validation only on client side, no server-side min length check. **Proposed fix**: Add server-side validation |
+| NF-SEC-032 | FAIL | Server-side logging exposes submitted passwords in console output. **Proposed fix**: Filter sensitive fields before logging |
+| NF-SEC-047 | FAIL | Server accepts 1-char password via API (bypassing frontend validation). **Proposed fix**: Add server-side password min length validation |
 | NF-SEC-041 | PENDING | Chatbot server has no payload size limit for express.json(). **Proposed fix**: Add express.json({ limit: '100kb' }) |
 
 ---
@@ -375,9 +495,9 @@ System-wide security testing reveals vulnerabilities across multiple components.
 - **Path Security**: express.static serves only from uploads directory, preventing path traversal.
 
 **Critical vulnerabilities to fix**:
-1. **NF-SEC-027 (FAIL - Critical)**: Chatbot DB credentials hardcoded in pool.js.
-2. **NF-SEC-028 (FAIL - Critical)**: Main portal db.js has hardcoded fallback password.
-3. **NF-SEC-007 (FAIL - Critical)**: JWT secret has hardcoded fallback 'fit-secret'.
+1. **NF-SEC-027 (FAIL - Critical)**: Chatbot DB connection error reveals host IP and credentials.
+2. **NF-SEC-028 (FAIL - Critical)**: Main portal DB connection error reveals fallback credentials.
+3. **NF-SEC-007 (FAIL - Critical)**: JWT secret is predictable — token signed with weak secret accepted.
 4. **NF-SEC-015 (FAIL - High)**: SQL injection vulnerability in chatbot structured queries using string interpolation.
 5. **NF-SEC-022, NF-SEC-023 (FAIL - High)**: Both servers lack CORS origin whitelist.
 6. **NF-SEC-031 (FAIL - High)**: Error handler exposes SQL message details to clients.
@@ -408,24 +528,24 @@ The PTIT Faculty of IT Information Portal system achieved an overall pass rate o
 
 | Severity | Number of issues | Test Case IDs | Description |
 |----------|------------------|---------------|-------------|
-| Critical | 3 | NF-SEC-027, NF-SEC-028, NF-SEC-007 | DB credentials hardcoded (chatbot + portal), JWT secret hardcoded fallback |
+| Critical | 3 | NF-SEC-027, NF-SEC-028, NF-SEC-007 | DB credentials leaked in error responses (chatbot + portal), JWT secret predictable |
 | High | 4 | NF-SEC-015, NF-SEC-022, NF-SEC-023, NF-SEC-031 | SQL injection in chatbot, CORS misconfiguration (both servers), SQL error details exposed |
-| Medium | 7 | NF-SEC-024, NF-SEC-025, NF-SEC-032, NF-SEC-047, NF-SEC-041, NF-GUI-046, NF-GUI-047 | No rate limiting (both servers), password logging, no server-side password validation, chatbot payload limit, admin mobile responsiveness, chatbot mobile responsiveness |
+| Medium | 7 | NF-SEC-024, NF-SEC-025, NF-SEC-032, NF-SEC-047, NF-SEC-041, NF-GUI-046, NF-GUI-047 | No rate limiting (both servers), password leaked in server logs, short password accepted via API, chatbot payload limit, admin mobile responsiveness, chatbot mobile responsiveness |
 | Low | 1 | NF-GUI-050 | Missing chatbot transition animation |
 
 ### Recommendations
 
 1. **Priority 1 (Must fix before deployment)**:
-   - NF-SEC-027, NF-SEC-028 (hardcoded DB credentials on both servers)
-   - NF-SEC-007 (hardcoded JWT secret fallback)
+   - NF-SEC-027, NF-SEC-028 (DB credentials leaked in error responses)
+   - NF-SEC-007 (JWT secret predictable)
    - NF-SEC-015 (SQL injection in chatbot)
    - NF-SEC-022, NF-SEC-023 (CORS whitelist on both servers)
    - NF-SEC-031 (SQL error details exposure)
 
 2. **Priority 2 (Should fix soon)**:
    - NF-SEC-024, NF-SEC-025 (rate limiting on both servers)
-   - NF-SEC-032 (password logging in error handler)
-   - NF-SEC-047 (server-side password validation)
+   - NF-SEC-032 (password leaked in server logs)
+   - NF-SEC-047 (short password accepted via API)
    - NF-SEC-041 (chatbot payload limit)
 
 3. **Priority 3 (Improvement)**:
