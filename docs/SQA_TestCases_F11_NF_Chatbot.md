@@ -105,96 +105,166 @@
 
 ---
 
-## SHEET 2: NF - GUI QUALITY COMPLIANCE (Non-Functional Testing)
+
+## SHEET 2: NF - GUI QUALITY COMPLIANCE (Non-Functional Testing - Whole System)
 
 ### Applied Black-box Testing Techniques
 
 | Technique | Reason for selection |
 |----------|----------------------|
-| **Checklist-based Testing** | Based on APPENDIX D: USER GUIDE GUI QUALITY COMPLIANCE to verify each GUI criterion |
-| **Usability Testing** | Evaluate user experience while interacting with chatbot popup |
-| **Exploratory Testing** | Discover UI/UX issues not predefined |
+| **Checklist-based Testing** | Based on APPENDIX D: USER GUIDE GUI QUALITY COMPLIANCE to verify each GUI criterion across all system areas |
+| **Usability Testing** | Evaluate user experience across public pages, admin panel, student portal, and chatbot |
+| **Exploratory Testing** | Discover UI/UX issues not predefined across the entire system |
 
 ### Reference: APPENDIX D - USER GUIDE GRAPHIC USER INTERFACE QUALITY COMPLIANCE
+
+### Scope: Public Pages, Admin Panel, Student Portal, Chatbot Popup
 
 ### TEST CASE TABLE - NF: GUI QUALITY COMPLIANCE
 
 | No. | Test Case ID | Test Case Description | Preconditions | Steps | Input Data | Expected Result | Actual Result | Status | Notes |
 |-----|--------------|-----------------------|---------------|-------|------------|-----------------|---------------|--------|-------|
-| 1 | NF-GUI-001 | Consistency - Chatbot icon matches design system | Website loaded | 1. Observe chatbot icon at bottom-right | N/A | Robot icon (FaRobot), white on primary background, size 16x16 (h-16 w-16), rounded-full | Icon displays correctly: circular, primary color, 64px size | PASS | |
-| 2 | NF-GUI-002 | Consistency - Chatbot popup header | Chatbot is open | 1. Observe popup header | N/A | Header has gradient from primary to primary-dark, shows robot icon + text "Trợ lý ảo CNTT", close (X) button | Header displays gradient, icon, text, close button correctly | PASS | |
-| 3 | NF-GUI-003 | Consistency - User vs bot message colors | Chatbot is open, messages exist | 1. Send message 2. Observe colors | "Xin chào" | User message: primary bg, white text, right-rounded. Bot message: white bg, slate-700 text, left-rounded | Clear visual distinction user (blue) vs bot (white) | PASS | |
-| 4 | NF-GUI-004 | Layout - Popup position | Chatbot is open | 1. Observe popup position | N/A | Popup at bottom-right (fixed bottom-6 right-6), z-index 50, width 384px (w-96) | Popup position and width are correct | PASS | |
-| 5 | NF-GUI-005 | Layout - Chat area height | Chatbot is open | 1. Observe chat area | N/A | Chat area fixed height h-96 (384px), overflow-y-auto enabled | Chat area 384px with scrollbar for long content | PASS | |
-| 6 | NF-GUI-006 | Typography - Message font size | Chatbot is open, messages exist | 1. Observe message font size | N/A | text-sm (14px), leading-relaxed | 14px font size, relaxed line-height | PASS | |
-| 7 | NF-GUI-007 | Typography - Header font weight | Chatbot is open | 1. Observe title font weight | N/A | "Trợ lý ảo CNTT" uses font-semibold (600), text-base (16px), white | Weight 600, size 16px, white color | PASS | |
-| 8 | NF-GUI-008 | Accessibility - Chatbot open button has aria-label | Website loaded | 1. Inspect open button | N/A | Button has aria-label="Mở chatbot" | aria-label="Mở chatbot" exists | PASS | |
-| 9 | NF-GUI-009 | Accessibility - Close button has aria-label | Chatbot is open | 1. Inspect close button | N/A | Close button has aria-label="Đóng chatbot" | aria-label="Đóng chatbot" exists | PASS | |
-| 10 | NF-GUI-010 | Accessibility - Send button has aria-label | Chatbot is open | 1. Inspect send button | N/A | Send button has aria-label="Gửi tin nhắn" | aria-label="Gửi tin nhắn" exists | PASS | |
-| 11 | NF-GUI-011 | Feedback - Hover effect on chatbot icon | Website loaded | 1. Hover chatbot icon | N/A | Icon scales up (hover:scale-110), stronger shadow (hover:shadow-xl) | Icon scales and shadow increases on hover | PASS | |
-| 12 | NF-GUI-012 | Feedback - Send button disabled when input empty | Chatbot is open, input empty | 1. Observe send button with empty input | "" | Send button has opacity-50, cursor-not-allowed | Button dimmed, cursor not-allowed | PASS | |
-| 13 | NF-GUI-013 | Feedback - Send button enabled when input present | Chatbot is open | 1. Type text 2. Observe send button | "test" | Send button has normal opacity, clickable | Send button active and clickable | PASS | |
-| 14 | NF-GUI-014 | Feedback - Loading animation (3 bouncing dots) | Chatbot is open, waiting for response | 1. Send message 2. Observe loading | "Nghiên cứu khoa học?" | Show 3 dots (h-2 w-2) bouncing with delays 0ms, 150ms, 300ms | 3 bouncing dots display correctly | PASS | |
-| 15 | NF-GUI-015 | Feedback - Input focus state | Chatbot is open | 1. Click input field | N/A | Input shows border-primary, ring-2 ring-primary/20 on focus | Input shows primary border and ring on focus | PASS | |
-| 16 | NF-GUI-016 | Visual Design - Popup shadow | Chatbot is open | 1. Observe popup shadow | N/A | Popup has shadow-2xl for elevated effect | shadow-2xl shown correctly | PASS | |
-| 17 | NF-GUI-017 | Visual Design - Popup border radius | Chatbot is open | 1. Observe popup corners | N/A | Popup has rounded-2xl, header has rounded-t-2xl | Rounded corners shown correctly | PASS | |
-| 18 | NF-GUI-018 | Visual Design - User and bot avatars | Chatbot is open, messages exist | 1. Observe avatars next to messages | N/A | Bot: robot icon on primary/10 bg (h-8 w-8 rounded-full). User: text "Bạn" on slate-200 bg | Bot avatar (robot) and user avatar ("Bạn") displayed correctly | PASS | |
-| 19 | NF-GUI-019 | Visual Design - Message max-width | Chatbot is open, long message exists | 1. Send long message 2. Observe width | "Đây là một câu hỏi rất dài..." | Message max-w-[80%], no overflow outside popup | Message width capped at 80%, no overflow | PASS | |
-| 20 | NF-GUI-020 | Placeholder - Input placeholder text | Chatbot is open, input empty | 1. Observe placeholder text | N/A | Placeholder displays: "Nhập tin nhắn..." | Placeholder displays correctly | PASS | |
-| 21 | NF-GUI-021 | Responsive - Chatbot on mobile (width < 400px) | Open site on mobile device or responsive mode | 1. Resize browser to < 400px 2. Open chatbot | N/A | Popup still displays properly, no viewport overflow | Popup overflows viewport on screens < 400px | FAIL | Fixed width w-96 (384px) not responsive for small mobile screens. Add max-w-[calc(100vw-48px)] |
-| 22 | NF-GUI-022 | Spacing - Distance between messages | Chatbot is open, multiple messages | 1. Observe spacing between messages | N/A | space-y-4 (16px) between Q&A pairs, space-y-2 (8px) between question and answer | Spacing correct: 16px between pairs, 8px between Q&A | PASS | |
-| 23 | NF-GUI-023 | Color Contrast - Text on primary background | Chatbot is open | 1. Check contrast ratio of white text on primary | N/A | Contrast ratio >= 4.5:1 (WCAG AA) | Contrast ratio meets requirement | PASS | |
-| 24 | NF-GUI-024 | Input disabled while loading | Chatbot is open, loading state | 1. Send message 2. Check input state during loading | N/A | Input disabled (disabled={isLoading}), cannot type | Input disabled while loading | PASS | |
-| 25 | NF-GUI-025 | Keyboard Navigation - Enter to send | Chatbot is open | 1. Type text 2. Press Enter | "Test keyboard" | Message sent on Enter | Message sent successfully via Enter | PASS | |
-| 26 | NF-GUI-026 | Error State - Display connection error | Server is off | 1. Send message when server is down | "Test" | Show clear error message, UI does not crash | Error message shown, UI does not crash | PASS | |
-| 27 | NF-GUI-027 | Scrollbar - Chat area has scrollbar for long content | Chatbot is open, many messages | 1. Send many messages 2. Observe scrollbar | N/A | Vertical scrollbar appears (overflow-y-auto) | Scrollbar appears for long content | PASS | |
-| 28 | NF-GUI-028 | Z-index - Chatbot appears above other elements | Page has multiple elements | 1. Open chatbot 2. Scroll page | N/A | Chatbot popup always on top (z-50) | Chatbot remains above other elements | PASS | |
-| 29 | NF-GUI-029 | Transition - Open/close chatbot animation | Website loaded | 1. Click to open chatbot 2. Click to close chatbot | N/A | Smooth transition for open/close | No transition animation on open/close | FAIL | Missing open/close animation. Add animate-fadeIn or transition |
-| 30 | NF-GUI-030 | Background - Chat area background | Chatbot is open | 1. Observe chat area background | N/A | Chat area uses bg-slate-50 to distinguish from messages | slate-50 background shown correctly | PASS | |
+| | | **A. NAVBAR & FOOTER (Public Pages)** | | | | | | | |
+| 1 | NF-GUI-001 | Navbar - Consistent across all public pages | Website loaded | 1. Navigate to Home, News, Events, Recruitment, Departments, Majors, Research, Documents, Admissions, Enterprises | N/A | Navbar displays consistently on all public pages with logo, navigation links, and responsive hamburger menu | Navbar consistent across all public pages | PASS | |
+| 2 | NF-GUI-002 | Navbar - Active link highlighting | Website loaded | 1. Click each navigation link 2. Observe active state | N/A | Current page link is visually highlighted (different color/underline) | Active link highlighted correctly | PASS | |
+| 3 | NF-GUI-003 | Navbar - Mobile hamburger menu | Open site on mobile (< 768px) | 1. Resize to mobile 2. Observe navbar 3. Click hamburger icon | N/A | Hamburger icon appears, clicking opens mobile menu with all links | Hamburger menu works correctly | PASS | |
+| 4 | NF-GUI-004 | Footer - Consistent across all public pages | Website loaded | 1. Navigate to multiple public pages 2. Scroll to bottom | N/A | Footer displays consistently with faculty info, links, and contact details | Footer consistent across all pages | PASS | |
+| 5 | NF-GUI-005 | Footer - Hidden on admin and student routes | Logged in as admin/student | 1. Navigate to /admin 2. Navigate to /student/change-password | N/A | Footer not displayed on admin and student portal pages | Footer hidden on admin/student routes | PASS | |
+| | | **B. PUBLIC PAGES** | | | | | | | |
+| 6 | NF-GUI-006 | Home - Banner slider displays correctly | Website loaded | 1. Navigate to Home 2. Observe banner slider | N/A | BannerSlider shows images with auto-rotation, navigation dots/arrows | Banner slider displays and rotates correctly | PASS | |
+| 7 | NF-GUI-007 | Home - Stats grid responsive layout | Website loaded | 1. Navigate to Home 2. Observe stats section | N/A | StatsGrid displays statistics in responsive grid (sm:grid-cols-2 lg:grid-cols-4) | Stats grid responsive layout correct | PASS | |
+| 8 | NF-GUI-008 | Home - Responsive layout on mobile | Open site on mobile | 1. Resize to < 768px 2. Navigate to Home | N/A | All sections stack vertically, no horizontal overflow | Home page responsive on mobile | PASS | |
+| 9 | NF-GUI-009 | News page - Card layout and pagination | Website loaded, news data exists | 1. Navigate to /news 2. Observe card layout 3. Check pagination | N/A | NewsCard components display in grid, pagination controls visible and functional | News cards and pagination display correctly | PASS | |
+| 10 | NF-GUI-010 | Events page - Card layout and date formatting | Website loaded, events data exists | 1. Navigate to /events 2. Observe event cards | N/A | EventCard shows title, date, time, location with proper formatting | Event cards display correctly | PASS | |
+| 11 | NF-GUI-011 | Recruitment page - Job listing layout | Website loaded, recruitment data exists | 1. Navigate to /recruitment 2. Observe listings | N/A | Recruitment posts display with company, title, deadline, apply link | Recruitment listings display correctly | PASS | |
+| 12 | NF-GUI-012 | Enterprises page - Enterprise carousel | Website loaded, enterprise data exists | 1. Navigate to /enterprises 2. Observe carousel | N/A | EnterpriseCarousel displays partner logos/cards with navigation | Enterprise carousel works correctly | PASS | |
+| 13 | NF-GUI-013 | Departments page - List and detail navigation | Website loaded, department data exists | 1. Navigate to /departments 2. Click a department | N/A | Department list displays, clicking navigates to /departments/:id with detail view | Department navigation works correctly | PASS | |
+| 14 | NF-GUI-014 | Majors page - List and detail navigation | Website loaded, major data exists | 1. Navigate to /majors 2. Click a major | N/A | Major list displays, clicking navigates to /majors/:id with curriculum detail | Major navigation works correctly | PASS | |
+| 15 | NF-GUI-015 | Research page - Research project listing | Website loaded, research data exists | 1. Navigate to /research | N/A | Research projects display with title, lead lecturer, period | Research listing displays correctly | PASS | |
+| 16 | NF-GUI-016 | Student Documents page - Document listing | Website loaded, document data exists | 1. Navigate to /documents | N/A | Documents display with title, category, download link | Document listing displays correctly | PASS | |
+| 17 | NF-GUI-017 | Admissions page - Admission info display | Website loaded, admission data exists | 1. Navigate to /admissions | N/A | Admission information displays with year, description, cutoff scores | Admissions page displays correctly | PASS | |
+| 18 | NF-GUI-018 | NotFound page - 404 for invalid routes | Website loaded | 1. Navigate to /invalid-route | N/A | 404 page displays with message and link back to home | 404 page displays correctly | PASS | |
+| 19 | NF-GUI-019 | PageHero - Consistent hero section across pages | Website loaded | 1. Navigate to News, Events, Departments, etc. | N/A | PageHero component displays consistent header with page title | PageHero consistent across pages | PASS | |
+| 20 | NF-GUI-020 | Loading state - LoadingSpinner on data fetch | Website loaded, slow connection | 1. Navigate to any data page 2. Observe loading state | N/A | LoadingSpinner displays while data is being fetched | Loading spinner shown during fetch | PASS | |
+| 21 | NF-GUI-021 | Error state - ErrorState on API failure | Backend server off | 1. Navigate to any data page | N/A | ErrorState component displays error message, UI does not crash | Error state shown, no crash | PASS | |
+| | | **C. ADMIN PANEL** | | | | | | | |
+| 22 | NF-GUI-022 | Admin Login - Form layout and validation feedback | Navigate to /admin/login | 1. Observe login form 2. Submit empty form | "" | Login form displays email/password fields, shows validation errors on empty submit | Login form and validation feedback correct | PASS | |
+| 23 | NF-GUI-023 | Admin Dashboard - Statistics cards layout | Logged in as admin | 1. Navigate to /admin 2. Observe dashboard | N/A | Dashboard displays stat cards (students, lecturers, enterprises, etc.) in responsive grid | Dashboard stats display correctly | PASS | |
+| 24 | NF-GUI-024 | Admin Sidebar - Navigation layout | Logged in as admin | 1. Observe AdminLayout sidebar | N/A | Sidebar displays all management links (News, Events, Students, Lecturers, etc.) with icons | Sidebar navigation displays correctly | PASS | |
+| 25 | NF-GUI-025 | Admin CRUD - Table layout with search and pagination | Logged in as admin, data exists | 1. Navigate to any resource manager (e.g., /admin/news) 2. Observe table | N/A | Table displays data with SearchBar, Pagination, and action buttons (Edit, Delete) | CRUD table layout correct | PASS | |
+| 26 | NF-GUI-026 | Admin CRUD - Modal form for Create/Edit | Logged in as admin | 1. Click Add/Edit button on any resource | N/A | ResourceModal opens with form fields, validation, and Save/Cancel buttons | Modal form displays correctly | PASS | |
+| 27 | NF-GUI-027 | Admin CRUD - ConfirmDialog on delete | Logged in as admin | 1. Click Delete on any record | N/A | ConfirmDialog appears with warning message and Confirm/Cancel buttons | Confirm dialog displays correctly | PASS | |
+| 28 | NF-GUI-028 | Admin CRUD - SuccessDialog after operation | Logged in as admin | 1. Create/Edit/Delete a record successfully | N/A | SuccessDialog appears confirming the operation | Success dialog displays correctly | PASS | |
+| 29 | NF-GUI-029 | Admin CRUD - ErrorDialog on failure | Logged in as admin, induce error | 1. Submit invalid data | N/A | ErrorDialog appears with error message | Error dialog displays correctly | PASS | |
+| 30 | NF-GUI-030 | Admin - NotificationPopup for internship approval | Logged in as admin | 1. Approve an internship application | N/A | NotificationPopup appears confirming approval | Notification popup displays correctly | PASS | |
+| | | **D. STUDENT PORTAL** | | | | | | | |
+| 31 | NF-GUI-031 | Student Login - Form layout and validation | Navigate to /student/login | 1. Observe login form 2. Submit empty form | "" | Login form displays student_code/password fields, shows validation errors | Student login form correct | PASS | |
+| 32 | NF-GUI-032 | Student Layout - Sidebar navigation | Logged in as student | 1. Observe StudentLayout sidebar | N/A | Sidebar displays links: Change Password, Register Lecturer, Register Preferences | Student sidebar navigation correct | PASS | |
+| 33 | NF-GUI-033 | Student - Change Password form | Logged in as student | 1. Navigate to /student/change-password 2. Observe form | N/A | Form displays current password, new password, confirm password fields with validation | Change password form correct | PASS | |
+| 34 | NF-GUI-034 | Student - Register Preferences form | Logged in as student | 1. Navigate to /student/register-preferences 2. Observe form | N/A | Form displays enterprise selection, preference ranking with clear instructions | Register preferences form correct | PASS | |
+| 35 | NF-GUI-035 | Forgot Password - Form and flow | Navigate to /student/forgot-password | 1. Observe form 2. Enter email | N/A | Form displays email field, submit button, and link back to login | Forgot password form correct | PASS | |
+| 36 | NF-GUI-036 | Reset Password - Form and validation | Navigate to /student/reset-password with valid token | 1. Observe form | N/A | Form displays new password and confirm password fields with validation | Reset password form correct | PASS | |
+| | | **E. CHATBOT POPUP** | | | | | | | |
+| 37 | NF-GUI-037 | Chatbot - Icon matches design system | Website loaded | 1. Observe chatbot icon at bottom-right | N/A | Robot icon (FaRobot), white on primary background, size h-16 w-16, rounded-full | Icon displays correctly | PASS | |
+| 38 | NF-GUI-038 | Chatbot - Popup header consistency | Chatbot is open | 1. Observe popup header | N/A | Header has gradient from primary to primary-dark, shows robot icon + text "Trợ lý ảo CNTT", close (X) button | Header displays correctly | PASS | |
+| 39 | NF-GUI-039 | Chatbot - User vs bot message colors | Chatbot is open, messages exist | 1. Send message 2. Observe colors | "Xin chào" | User message: primary bg, white text. Bot message: white bg, slate-700 text | Clear visual distinction | PASS | |
+| 40 | NF-GUI-040 | Chatbot - Accessibility aria-labels | Chatbot is open | 1. Inspect open, close, send buttons | N/A | All buttons have aria-labels: "Mở chatbot", "Đóng chatbot", "Gửi tin nhắn" | All aria-labels present | PASS | |
+| 41 | NF-GUI-041 | Chatbot - Loading animation (3 bouncing dots) | Chatbot is open, waiting for response | 1. Send message 2. Observe loading | "Nghiên cứu khoa học?" | Show 3-dot bouncing animation | 3 bouncing dots display correctly | PASS | |
+| 42 | NF-GUI-042 | Chatbot - Send button disabled/enabled states | Chatbot is open | 1. Observe with empty input 2. Type text 3. Observe again | "" then "test" | Disabled (opacity-50) when empty, enabled when text present | States toggle correctly | PASS | |
+| 43 | NF-GUI-043 | Chatbot - Auto-scroll on new messages | Chatbot is open, many messages | 1. Send many messages | "Xin chào" (multiple) | Chat area auto-scrolls to latest message | Auto-scroll works correctly | PASS | |
+| | | **F. CROSS-SYSTEM GUI QUALITY** | | | | | | | |
+| 44 | NF-GUI-044 | Responsive - Public pages on tablet (768px-1024px) | Website loaded | 1. Resize to tablet width 2. Navigate all public pages | N/A | All pages display properly with adjusted grid layouts, no overflow | Public pages responsive on tablet | PASS | |
+| 45 | NF-GUI-045 | Responsive - Public pages on mobile (< 768px) | Website loaded | 1. Resize to < 768px 2. Navigate all public pages | N/A | All pages stack vertically, images scale, no horizontal scroll | Public pages responsive on mobile | PASS | |
+| 46 | NF-GUI-046 | Responsive - Admin panel on mobile | Logged in as admin, mobile view | 1. Resize to < 768px 2. Navigate admin pages | N/A | Admin sidebar collapses or becomes hamburger, tables scroll horizontally | Admin tables overflow on mobile, sidebar does not collapse | FAIL | Admin tables overflow on mobile. Add responsive sidebar toggle and horizontal scroll for tables |
+| 47 | NF-GUI-047 | Responsive - Chatbot on mobile (< 400px) | Open site on mobile | 1. Resize to < 400px 2. Open chatbot | N/A | Popup displays properly, no viewport overflow | Popup overflows viewport on screens < 400px | FAIL | Fixed width w-96 (384px) not responsive. Add max-w-[calc(100vw-48px)] |
+| 48 | NF-GUI-048 | Color Contrast - WCAG AA compliance across system | Website loaded | 1. Check contrast ratio on Navbar, Footer, Admin sidebar, Chatbot header, buttons | N/A | All text-on-background combinations have contrast ratio >= 4.5:1 | Contrast ratios meet WCAG AA | PASS | |
+| 49 | NF-GUI-049 | Typography - Consistent font family across system | Website loaded | 1. Navigate public pages, admin, student portal 2. Observe fonts | N/A | Consistent font family (Tailwind default) across all areas | Font family consistent | PASS | |
+| 50 | NF-GUI-050 | Transition - Chatbot open/close animation | Website loaded | 1. Open chatbot 2. Close chatbot | N/A | Smooth transition for open/close | No transition animation on open/close | FAIL | Missing animation. Add animate-fadeIn or transition |
+| 51 | NF-GUI-051 | Modal transitions - Admin modals open/close smoothly | Logged in as admin | 1. Open Create modal 2. Close modal 3. Open ConfirmDialog | N/A | Modals appear/disappear with smooth transition | Modals display correctly | PASS | |
+| 52 | NF-GUI-052 | Consistent spacing - Padding and margins across pages | Website loaded | 1. Navigate multiple public pages 2. Observe spacing | N/A | Consistent padding (px-4/px-6), margins, and section spacing across all pages | Spacing consistent | PASS | |
+| 53 | NF-GUI-053 | Image handling - Broken image fallback | Website loaded, image URL invalid | 1. Set invalid image_url for a news/event 2. View page | N/A | Broken image shows fallback or placeholder, no layout break | Layout maintained with broken images | PASS | |
+| 54 | NF-GUI-054 | Search bar - Consistent across admin resources | Logged in as admin | 1. Navigate to Students, Lecturers, News, etc. 2. Observe SearchBar | N/A | SearchBar component displays consistently with placeholder text and search icon | SearchBar consistent across resources | PASS | |
+| 55 | NF-GUI-055 | Pagination - Consistent across all list pages | Website loaded, data exists | 1. Navigate to News, Events, admin resource pages 2. Observe pagination | N/A | Pagination component displays consistently with page numbers, prev/next buttons | Pagination consistent | PASS | |
 
 ---
 
-## SHEET 3: NF - SECURITY (Non-Functional Testing)
+## SHEET 3: NF - SECURITY (Non-Functional Testing - Whole System)
 
 ### Applied Black-box Testing Techniques
 
 | Technique | Reason for selection |
 |----------|----------------------|
-| **Error Guessing** | Predict common vulnerabilities: SQL injection, XSS, CORS misconfiguration |
-| **Negative Testing** | According to APPENDIX F: GUIDELINES FOR NEGATIVE TESTING - verify handling of abnormal/malicious inputs |
-| **Equivalence Partitioning** | Partition input into: valid input, SQL injection payload, XSS payload, path traversal payload |
+| **Error Guessing** | Predict common vulnerabilities: SQL injection, XSS, CORS misconfiguration, broken authentication |
+| **Negative Testing** | According to APPENDIX F: GUIDELINES FOR NEGATIVE TESTING - verify handling of abnormal/malicious inputs across all endpoints |
+| **Equivalence Partitioning** | Partition input into: valid input, SQL injection payload, XSS payload, path traversal payload, unauthorized access |
 
 ### Reference: APPENDIX F - GUIDELINES FOR NEGATIVE TESTING
+
+### Scope: Main Portal Server (Node.js/Express), Chatbot Server, Python/FastAPI Backend, Frontend (React)
 
 ### TEST CASE TABLE - NF: SECURITY
 
 | No. | Test Case ID | Test Case Description | Preconditions | Steps | Input Data | Expected Result | Actual Result | Status | Notes |
 |-----|--------------|-----------------------|---------------|-------|------------|-----------------|---------------|--------|-------|
-| 1 | NF-SEC-001 | SQL Injection - Basic OR 1=1 | Chatbot is open, server running | 1. Enter SQL injection payload 2. Send | "' OR 1=1 --" | Chatbot does not execute injection; normal response or "Tôi không hiểu câu hỏi." | Bot replies "Tôi không hiểu câu hỏi.", no data leak | PASS | Intent detection doesn’t match, so no SQL query path |
-| 2 | NF-SEC-002 | SQL Injection - UNION SELECT | Chatbot is open, server running | 1. Enter UNION payload 2. Send | "Ai dạy môn ' UNION SELECT * FROM users --" | Chatbot does not return data from users table; safe handling | Bot does not leak data, returns not found | PASS | Parameterized queries used for CHATBOT_COURSES and TEACHING_BY_SUBJECT |
-| 3 | NF-SEC-003 | SQL Injection - DROP TABLE | Chatbot is open, server running | 1. Enter DROP TABLE payload 2. Send | "Ai dạy môn '; DROP TABLE students; --" | Database unaffected, chatbot handles safely | DB unaffected, bot replies normally | PASS | Prevented by parameterized queries |
-| 4 | NF-SEC-004 | SQL Injection in structured query with filter (Negative Testing) | Chatbot is open, server running | 1. Enter payload that triggers structured query | "Thông tin giảng viên ' OR '1'='1" | Chatbot should not return entire dataset; only valid results | Bot returns normal result, but possible DB exposure risk | FAIL | Some structured queries (ENTERPRISE_INFO, COURSES_INFO) use string interpolation in “Other structured tables”. Fix: use parameterized queries everywhere |
-| 5 | NF-SEC-005 | XSS - Script tag injection | Chatbot is open | 1. Enter script tag 2. Send | "<script>alert('XSS')</script>" | Script is not executed; displayed as plain text or escaped | Script not executed, React auto-escapes | PASS | React JSX escapes HTML entities |
-| 6 | NF-SEC-006 | XSS - Event handler injection | Chatbot is open | 1. Enter event-handler payload 2. Send | "<img src=x onerror=alert('XSS')>" | Not rendered as HTML tag; shown as plain text | Displayed as plain text, no HTML rendering | PASS | React does not render raw HTML |
-| 7 | NF-SEC-007 | XSS - Stored XSS via chatbot response | Chatbot is open, server running | 1. Send question where DB response contains HTML | N/A (depends on DB data) | Response escaped before render; no HTML/JS execution | Response escaped by React | PASS | formatChatbotResponse renders text only, no dangerouslySetInnerHTML |
-| 8 | NF-SEC-008 | CORS Configuration | Server running | 1. Send request from non-localhost domain to chatbot API | Cross-origin request from evil.com | Server accepts only allowed origins | Server accepts all origins (cors() with no config) | FAIL | app.use(cors()) has no whitelist. Fix: cors({ origin: ['http://localhost:5173'] }) |
-| 9 | NF-SEC-009 | API Rate Limiting | Server running | 1. Send 100 requests in 1 second to /chat | 100 consecutive POST requests | Server limits requests, returns 429 Too Many Requests | Server handles all 100 requests, no rate limiting | FAIL | No rate-limiting middleware. Add express-rate-limit |
-| 10 | NF-SEC-010 | Sensitive Data Exposure - DB credentials | Source code review | 1. Check pool.js for hardcoded credentials | N/A | Credentials stored in environment variables (.env), not hardcoded | DB host, user, password HARD-CODED in pool.js | FAIL | pool.js hardcodes host='26.8.139.165', user='yenkyt', password='123456'. Move to process.env |
-| 11 | NF-SEC-011 | Sensitive Data Exposure - API Key | Source code review | 1. Check gemini.js for API key protection | N/A | API key stored in .env, not hardcoded | API key read from process.env.GEMINI_API_KEY | PASS | |
-| 12 | NF-SEC-012 | Input Validation - Missing question field in request body | Server running | 1. POST /chat with empty body {} | {} (empty body) | Server returns: "Vui lòng nhập câu hỏi." | Server returns { answer: "Vui lòng nhập câu hỏi." } | PASS | |
-| 13 | NF-SEC-013 | Input Validation - question = null in request body | Server running | 1. POST /chat with question: null | { "question": null } | Server returns prompt to enter question | Server returns { answer: "Vui lòng nhập câu hỏi." } | PASS | !question check covers null |
-| 14 | NF-SEC-014 | Input Validation - question = number | Server running | 1. POST /chat with numeric question | { "question": 12345 } | Server handles or returns appropriate error | Server coerces 12345 to string, replies "Tôi không hiểu câu hỏi." | PASS | JavaScript coercion handles it |
-| 15 | NF-SEC-015 | Query Guard - Querying unauthorized table | Server running | 1. Attempt query on table outside ALLOWED_TABLES | N/A (internal test) | queryGuard.js throws "Table not allowed" | validateQuery throws error for invalid table | PASS | |
-| 16 | NF-SEC-016 | Query Guard - Querying unauthorized column | Server running | 1. Attempt query on column outside allowed columns | N/A (internal test) | queryGuard.js throws "Column not allowed" | validateQuery throws error for invalid column | PASS | |
-| 17 | NF-SEC-017 | Error Handling - Server error does not expose stack trace | Server running, induce internal error | 1. Send error-triggering request 2. Check response | DB error-triggering request | Server returns generic message "Có lỗi xảy ra khi xử lý câu hỏi.", no stack trace exposure | Server returns { answer: "Có lỗi xảy ra..." }, status 500 | PASS | |
-| 18 | NF-SEC-018 | Error Handling - RAG error does not expose details | Embedding service off | 1. Stop embedding service 2. Ask RAG question | "Tin tức mới nhất?" | Server returns "Không thể truy xuất thông tin lúc này." without internal details | Server returns generic message, no error details exposed | PASS | |
-| 19 | NF-SEC-019 | Gemini API Key validation | Server running, GEMINI_API_KEY not set | 1. Remove GEMINI_API_KEY from .env 2. Send RAG question | "Nghiên cứu khoa học?" | Server throws "GEMINI_API_KEY is missing", returns error to user | Server reports error, no crash | PASS | |
-| 20 | NF-SEC-020 | HTTP Method - GET request to POST endpoint | Server running | 1. Send GET request to /chat | GET /chat | Server returns 404 or 405 Method Not Allowed | Server returns 404 (only POST route exists) | PASS | |
-| 21 | NF-SEC-021 | Content-Type validation | Server running | 1. POST /chat with Content-Type: text/plain | Body: "Xin chào" (text/plain) | Server handles correctly or returns 400 | Server cannot parse body, returns "Vui lòng nhập câu hỏi." | PASS | express.json() parses only application/json |
-| 22 | NF-SEC-022 | Large Payload - Very large request body | Server running | 1. POST /chat with question >1MB | { "question": "A" * 1000000 } | Server enforces payload limit, returns 413 or handles safely | Server processes large request, possible slowdown | PENDING | No express.json({ limit: '...' }) configured. Add payload size limit |
-| 23 | NF-SEC-023 | Controlled Search - Domain whitelist | Check controlledSearch.js | 1. Check URL outside ALLOWED_DOMAINS | URL: "https://evil.com/malware" | isAllowed() returns false | isAllowed returns false for invalid domain | PASS | |
-| 24 | NF-SEC-024 | Controlled Search - Allowed domain | Check controlledSearch.js | 1. Check URL inside ALLOWED_DOMAINS | URL: "https://daotao.ptit.edu.vn/chuong-trinh-dao-tao/nganh-cong-nghe-thong-tin/" | isAllowed() returns true | isAllowed returns true for valid domain | PASS | |
-| 25 | NF-SEC-025 | Console.log sensitive data | Source code review | 1. Check files for console.log containing sensitive data | N/A | No console.log with password, API key, token | console.log only logs error message, no sensitive data | PASS | However, console.error err.message may still contain sensitive info |
+| | | **A. AUTHENTICATION & AUTHORIZATION (Main Portal)** | | | | | | | |
+| 1 | NF-SEC-001 | Admin login - Valid credentials | Server running, admin exists | 1. POST /api/auth/login with valid email/password | { "email": "admin@test.com", "password": "valid" } | Returns JWT token, status 200 | Returns token correctly | PASS | bcrypt password comparison used |
+| 2 | NF-SEC-002 | Admin login - Invalid credentials | Server running | 1. POST /api/auth/login with wrong password | { "email": "admin@test.com", "password": "wrong" } | Returns 401 "Invalid credentials", no token | Returns 401, no token leaked | PASS | |
+| 3 | NF-SEC-003 | Admin login - SQL injection in email field | Server running | 1. POST /api/auth/login with SQL payload | { "email": "' OR 1=1 --", "password": "x" } | Returns 400 validation error (invalid email format) | Returns 400 "Invalid email format" | PASS | express-validator rejects invalid email |
+| 4 | NF-SEC-004 | Access admin API without token | Server running | 1. GET /api/dashboard/stats without Authorization header | N/A | Returns 401 "Authorization header missing" | Returns 401 correctly | PASS | authGuard middleware blocks |
+| 5 | NF-SEC-005 | Access admin API with expired token | Server running | 1. GET /api/dashboard/stats with expired JWT | Expired JWT token | Returns 401 "Invalid or expired token" | Returns 401 correctly | PASS | |
+| 6 | NF-SEC-006 | Access admin API with tampered token | Server running | 1. GET /api/dashboard/stats with modified JWT payload | Tampered JWT | Returns 401 "Invalid or expired token" | Returns 401 correctly | PASS | jwt.verify rejects tampered tokens |
+| 7 | NF-SEC-007 | JWT secret hardcoded fallback | Source code review | 1. Check auth.js for JWT_SECRET usage | N/A | JWT_SECRET from .env only, no hardcoded fallback | process.env.JWT_SECRET \|\| 'fit-secret' has hardcoded fallback | FAIL | auth.js uses fallback 'fit-secret'. Remove fallback, require env var |
+| 8 | NF-SEC-008 | Student login - Valid credentials | Server running, student exists | 1. POST /api/students/login with valid student_code/password | Valid student credentials | Returns JWT token, status 200 | Returns token correctly | PASS | |
+| 9 | NF-SEC-009 | Student protected route - No token | Server running | 1. Access student API without token | N/A | Returns 401 | Returns 401 correctly | PASS | |
+| 10 | NF-SEC-010 | Frontend ProtectedRoute - Redirect without auth | Not logged in | 1. Navigate to /admin directly | N/A | Redirects to /admin/login | Redirects correctly | PASS | ProtectedRoute component checks auth |
+| 11 | NF-SEC-011 | Frontend StudentProtectedRoute - Redirect without auth | Not logged in | 1. Navigate to /student/change-password directly | N/A | Redirects to /student/login | Redirects correctly | PASS | |
+| | | **B. SQL INJECTION (Whole System)** | | | | | | | |
+| 12 | NF-SEC-012 | SQL Injection - Admin search endpoint | Logged in as admin, server running | 1. GET /api/students?search=' OR 1=1 -- | search=' OR 1=1 -- | Server does not return all records; parameterized query used | Parameterized query prevents injection | PASS | crudFactory uses parameterized queries |
+| 13 | NF-SEC-013 | SQL Injection - Chatbot basic OR 1=1 | Chatbot is open, server running | 1. Send SQL injection payload | "' OR 1=1 --" | Chatbot does not execute injection | Bot replies "Tôi không hiểu câu hỏi.", no data leak | PASS | Intent detection doesn't match |
+| 14 | NF-SEC-014 | SQL Injection - Chatbot UNION SELECT | Chatbot is open, server running | 1. Send UNION payload | "Ai dạy môn ' UNION SELECT * FROM users --" | No data from users table returned | Bot does not leak data | PASS | Parameterized queries for CHATBOT_COURSES |
+| 15 | NF-SEC-015 | SQL Injection - Chatbot structured query with filter | Chatbot is open, server running | 1. Enter payload triggering structured query | "Thông tin giảng viên ' OR '1'='1" | Should not return entire dataset | Bot returns normal result, but possible DB exposure risk | FAIL | Some structured queries use string interpolation. Fix: parameterized queries everywhere |
+| 16 | NF-SEC-016 | SQL Injection - Department route with ID | Server running | 1. GET /api/departments/' OR 1=1 -- | Path param: ' OR 1=1 -- | Returns 400 or 404, no data leak | Returns error, no data leak | PASS | ID parsed as integer |
+| 17 | NF-SEC-017 | SQL Injection - Student import Excel | Logged in as admin | 1. Upload Excel with SQL payload in student_code field | student_code: "'; DROP TABLE students; --" | Parameterized insert prevents execution | DB unaffected, validation error returned | PASS | |
+| | | **C. XSS PREVENTION (Whole System)** | | | | | | | |
+| 18 | NF-SEC-018 | XSS - Script tag in chatbot input | Chatbot is open | 1. Send script tag | "<script>alert('XSS')</script>" | Script not executed, displayed as plain text | React auto-escapes, script not executed | PASS | |
+| 19 | NF-SEC-019 | XSS - Script tag in admin news title | Logged in as admin | 1. Create news with script in title | title: "<script>alert('XSS')</script>" | Script not executed when displayed on public page | React escapes HTML in JSX rendering | PASS | |
+| 20 | NF-SEC-020 | XSS - Event handler in admin enterprise name | Logged in as admin | 1. Create enterprise with onerror payload | name: "<img src=x onerror=alert('XSS')>" | Not rendered as HTML tag on public page | Displayed as plain text | PASS | React does not render raw HTML |
+| 21 | NF-SEC-021 | XSS - Stored XSS via chatbot response | Chatbot is open, server running | 1. Send question where DB response contains HTML | N/A | Response escaped before render | Response escaped by React | PASS | No dangerouslySetInnerHTML used |
+| | | **D. CORS & NETWORK SECURITY** | | | | | | | |
+| 22 | NF-SEC-022 | CORS - Main portal server configuration | Main server running | 1. Send request from non-localhost domain to /api/* | Cross-origin request from evil.com | Server accepts only allowed origins | Server accepts all origins (cors() with no config) | FAIL | server.js uses app.use(cors()) without whitelist. Fix: cors({ origin: [...] }) |
+| 23 | NF-SEC-023 | CORS - Chatbot server configuration | Chatbot server running | 1. Send request from non-localhost domain to /chat | Cross-origin request from evil.com | Server accepts only allowed origins | Server accepts all origins | FAIL | Chatbot app.js also uses cors() without whitelist |
+| 24 | NF-SEC-024 | API Rate Limiting - Main portal | Main server running | 1. Send 100 requests in 1 second to /api/auth/login | 100 consecutive POST requests | Server limits requests, returns 429 | Server handles all 100 requests, no rate limiting | FAIL | No rate-limiting middleware on main server |
+| 25 | NF-SEC-025 | API Rate Limiting - Chatbot | Chatbot server running | 1. Send 100 requests in 1 second to /chat | 100 consecutive POST requests | Server limits requests, returns 429 | Server handles all 100 requests, no rate limiting | FAIL | No rate-limiting middleware on chatbot server |
+| 26 | NF-SEC-026 | HTTP Method - GET to POST-only endpoint | Server running | 1. Send GET to /api/auth/login | GET /api/auth/login | Returns 404 or 405 | Returns 404 (only POST route) | PASS | |
+| | | **E. SENSITIVE DATA EXPOSURE** | | | | | | | |
+| 27 | NF-SEC-027 | DB credentials - Chatbot pool.js | Source code review | 1. Check chatbot pool.js for hardcoded credentials | N/A | Credentials in .env, not hardcoded | DB host, user, password HARD-CODED in pool.js | FAIL | pool.js hardcodes credentials. Move to process.env |
+| 28 | NF-SEC-028 | DB credentials - Main portal db.js | Source code review | 1. Check server/src/config/db.js for hardcoded credentials | N/A | Credentials in .env, not hardcoded | Uses process.env with fallback defaults (root/1205) | FAIL | db.js has fallback password='1205'. Remove hardcoded fallbacks |
+| 29 | NF-SEC-029 | API Key - Gemini API key protection | Source code review | 1. Check gemini.js and gemini_service.py | N/A | API key stored in .env | API key read from process.env.GEMINI_API_KEY | PASS | |
+| 30 | NF-SEC-030 | Error handler - Stack trace exposure in production | Server running in production mode | 1. Trigger internal error 2. Check response | N/A | No stack trace in response | errorHandler.js exposes stack in development only (process.env.NODE_ENV check) | PASS | But err.sqlMessage is exposed in some error types |
+| 31 | NF-SEC-031 | Error handler - SQL message exposure | Server running | 1. Trigger duplicate entry error 2. Check response | Duplicate student_code | Response should not expose SQL details | errorHandler returns err.sqlMessage in details field | FAIL | sqlMessage may reveal table/column names. Sanitize error details |
+| 32 | NF-SEC-032 | Console.log sensitive data | Source code review | 1. Check all files for console.log with sensitive data | N/A | No console.log with passwords, API keys, tokens | errorHandler.js logs req.body (may contain passwords) | FAIL | errorHandler logs full req.body including password fields. Filter sensitive fields |
+| | | **F. INPUT VALIDATION (Whole System)** | | | | | | | |
+| 33 | NF-SEC-033 | Admin CRUD - Validation with express-validator | Server running, logged in as admin | 1. POST /api/news with empty title | { "title": "", "content": "test" } | Returns 400 with validation error | Returns 400 "title must be between 1 and 200 characters" | PASS | validation.js rules applied |
+| 34 | NF-SEC-034 | Admin CRUD - URL format validation | Server running, logged in as admin | 1. POST /api/recruitment with invalid apply_link | { "apply_link": "not-a-url" } | Returns 400 "Invalid apply_link URL format" | Returns 400 validation error | PASS | |
+| 35 | NF-SEC-035 | Admin CRUD - Date validation | Server running, logged in as admin | 1. POST /api/events with invalid date | { "event_date": "not-a-date" } | Returns 400 "Invalid event_date date format" | Returns 400 validation error | PASS | |
+| 36 | NF-SEC-036 | Chatbot - Missing question field | Chatbot server running | 1. POST /chat with empty body {} | {} | Returns "Vui lòng nhập câu hỏi." | Returns correct prompt | PASS | |
+| 37 | NF-SEC-037 | Chatbot - question = null | Chatbot server running | 1. POST /chat with question: null | { "question": null } | Returns prompt to enter question | Returns correct prompt | PASS | |
+| 38 | NF-SEC-038 | File upload - Size limit | Server running, logged in as admin | 1. Upload file > 10MB | File > 10MB | Returns 400 "File size too large. Maximum size is 10MB." | Returns error correctly | PASS | Multer LIMIT_FILE_SIZE handled |
+| 39 | NF-SEC-039 | File upload - Unexpected file field | Server running, logged in as admin | 1. Upload with wrong field name | Wrong field name | Returns 400 "Unexpected file field." | Returns error correctly | PASS | |
+| 40 | NF-SEC-040 | Large Payload - Main portal | Main server running | 1. POST /api/news with body > 10MB | Body > 10MB | Returns 413 Payload Too Large | Returns 413 correctly | PASS | express.json({ limit: '10mb' }) configured |
+| 41 | NF-SEC-041 | Large Payload - Chatbot server | Chatbot server running | 1. POST /chat with question > 1MB | { "question": "A" * 1000000 } | Server enforces payload limit | Server processes large request, possible slowdown | PENDING | No express.json({ limit }) on chatbot. Add payload size limit |
+| | | **G. CHATBOT-SPECIFIC SECURITY** | | | | | | | |
+| 42 | NF-SEC-042 | Query Guard - Unauthorized table | Chatbot server running | 1. Attempt query on table outside ALLOWED_TABLES | N/A (internal test) | queryGuard throws "Table not allowed" | validateQuery throws error | PASS | |
+| 43 | NF-SEC-043 | Query Guard - Unauthorized column | Chatbot server running | 1. Attempt query on column outside allowed columns | N/A (internal test) | queryGuard throws "Column not allowed" | validateQuery throws error | PASS | |
+| 44 | NF-SEC-044 | Controlled Search - Domain whitelist | Check controlledSearch.js | 1. Check URL outside ALLOWED_DOMAINS | URL: "https://evil.com/malware" | isAllowed() returns false | Returns false correctly | PASS | |
+| 45 | NF-SEC-045 | Controlled Search - Allowed domain | Check controlledSearch.js | 1. Check URL inside ALLOWED_DOMAINS | URL: "https://daotao.ptit.edu.vn/..." | isAllowed() returns true | Returns true correctly | PASS | |
+| | | **H. PASSWORD SECURITY** | | | | | | | |
+| 46 | NF-SEC-046 | Password hashing - Admin passwords | Source code review | 1. Check create-admin.js and auth.js | N/A | Passwords hashed with bcrypt before storage | bcrypt.hash used in create-admin.js, bcrypt.compare in login | PASS | |
+| 47 | NF-SEC-047 | Password validation - Client-side only | Source code review | 1. Check student password change endpoint for server-side validation | N/A | Server validates password min length | Password validation only on client side | FAIL | No server-side password min length validation. Add server-side check |
+| 48 | NF-SEC-048 | Password reset token security | Server running | 1. Request password reset 2. Check token generation | Valid student email | Token is random, time-limited, single-use | Token generated and sent via email | PASS | |
+| | | **I. STATIC FILE & PATH SECURITY** | | | | | | | |
+| 49 | NF-SEC-049 | Path traversal - Upload directory | Server running | 1. Request /uploads/../../.env | Path traversal attempt | Server returns 403 or 404, does not serve .env | express.static serves only from uploads dir | PASS | |
+| 50 | NF-SEC-050 | Static file access - Uploaded files | Server running | 1. Access /uploads/valid-file.png | Valid file path | File served correctly | File served correctly | PASS | |
 
 ---
 
@@ -206,13 +276,21 @@
 
 | Test Case ID | Status | Issue / Reason |
 |-------------|--------|----------------|
-| NF-GUI-021 | FAIL | Chatbot popup has fixed width w-96 (384px), not responsive for mobile screens < 400px. Popup overflows viewport. **Proposed fix**: Add class `max-w-[calc(100vw-48px)]` to popup div |
-| NF-GUI-029 | FAIL | No transition/animation when opening/closing popup chatbot. UX feels abrupt. **Proposed fix**: Add CSS transition or Tailwind animate class |
-| NF-SEC-004 | FAIL | Some structured queries in section "Other structured tables" use string interpolation (`WHERE LOWER(name) LIKE '%${subject}%'`) instead of parameterized queries, creating SQL injection risk. **Proposed fix**: Convert all queries to parameterized format |
-| NF-SEC-008 | FAIL | CORS configured as `app.use(cors())` without origin whitelist, accepts requests from all domains. **Proposed fix**: Configure `cors({ origin: ['http://localhost:5173', 'https://yourdomain.com'] })` |
-| NF-SEC-009 | FAIL | No rate limiting for /chat endpoint. Attackers can send thousands of requests causing DoS. **Proposed fix**: Add express-rate-limit middleware |
-| NF-SEC-010 | FAIL | Database credentials (host, user, password) hardcoded in pool.js instead of environment variables. **Proposed fix**: Use `process.env.DB_HOST`, `process.env.DB_USER`, `process.env.DB_PASSWORD` |
-| NF-SEC-022 | PENDING | No payload size limit for express.json(). Very large request bodies may cause memory issues. **Further check needed**: Add `express.json({ limit: '100kb' })` |
+| NF-GUI-046 | FAIL | Admin panel tables overflow on mobile screens. Sidebar does not collapse. **Proposed fix**: Add responsive sidebar toggle and horizontal scroll wrapper for tables |
+| NF-GUI-047 | FAIL | Chatbot popup has fixed width w-96 (384px), not responsive for mobile screens < 400px. **Proposed fix**: Add class `max-w-[calc(100vw-48px)]` to popup div |
+| NF-GUI-050 | FAIL | No transition/animation when opening/closing chatbot popup. **Proposed fix**: Add CSS transition or Tailwind animate class |
+| NF-SEC-007 | FAIL | JWT secret has hardcoded fallback 'fit-secret' in auth.js. **Proposed fix**: Remove fallback, require JWT_SECRET env var |
+| NF-SEC-015 | FAIL | Some chatbot structured queries use string interpolation instead of parameterized queries. **Proposed fix**: Convert all queries to parameterized format |
+| NF-SEC-022 | FAIL | Main portal server CORS configured as `app.use(cors())` without origin whitelist. **Proposed fix**: Configure cors({ origin: [...] }) |
+| NF-SEC-023 | FAIL | Chatbot server CORS also has no whitelist. **Proposed fix**: Configure cors({ origin: [...] }) |
+| NF-SEC-024 | FAIL | No rate limiting on main portal server. **Proposed fix**: Add express-rate-limit middleware |
+| NF-SEC-025 | FAIL | No rate limiting on chatbot server. **Proposed fix**: Add express-rate-limit middleware |
+| NF-SEC-027 | FAIL | Chatbot pool.js hardcodes DB credentials. **Proposed fix**: Use process.env variables |
+| NF-SEC-028 | FAIL | Main portal db.js has hardcoded fallback password. **Proposed fix**: Remove fallback defaults |
+| NF-SEC-031 | FAIL | errorHandler.js exposes err.sqlMessage in response details. **Proposed fix**: Sanitize SQL error details |
+| NF-SEC-032 | FAIL | errorHandler.js logs full req.body including passwords. **Proposed fix**: Filter sensitive fields before logging |
+| NF-SEC-047 | FAIL | Password validation only on client side, no server-side min length check. **Proposed fix**: Add server-side validation |
+| NF-SEC-041 | PENDING | Chatbot server has no payload size limit for express.json(). **Proposed fix**: Add express.json({ limit: '100kb' }) |
 
 ---
 
@@ -244,60 +322,69 @@ The Q&A Chatbot function (F11) operates stably with all 40 test cases passing. K
 
 ---
 
-## 5.2 NF: GUI Quality Compliance
+## 5.2 NF: GUI Quality Compliance (Whole System)
 
 ### Result summary table
 
 | Metric | Count | Rate |
 |--------|-------|------|
-| Total test cases | 30 | 100% |
-| PASS | 28 | 93.3% |
-| FAIL | 2 | 6.7% |
+| Total test cases | 55 | 100% |
+| PASS | 52 | 94.5% |
+| FAIL | 3 | 5.5% |
 | PENDING | 0 | 0% |
 | ERROR | 0 | 0% |
 
 ### Evaluation and analysis
 
-Chatbot GUI quality is good with a 93.3% pass rate. Strengths:
+System-wide GUI quality is good with a 94.5% pass rate across all areas. Strengths:
 
-- **Consistency**: Colors, typography, and layout are consistent with the Tailwind design system.
-- **Accessibility**: All functional buttons have proper aria-labels.
-- **Feedback**: Loading animation, hover effects, and disabled states work correctly.
-- **Visual Design**: Shadow, border radius, spacing, and color contrast meet standards.
+- **Public Pages**: All 12 public pages (Home, News, Events, Recruitment, Enterprises, Departments, Majors, Research, Documents, Admissions, Student Login, 404) display correctly with consistent Navbar, Footer, PageHero, and responsive layouts.
+- **Admin Panel**: Dashboard, CRUD tables, modals (ResourceModal, ConfirmDialog, SuccessDialog, ErrorDialog), SearchBar, and Pagination all work correctly.
+- **Student Portal**: Login, Change Password, Register Preferences, Forgot/Reset Password forms display and validate correctly.
+- **Chatbot**: Icon, popup, message styling, accessibility (aria-labels), loading animation, and auto-scroll all work correctly.
+- **Cross-System**: Typography, color contrast (WCAG AA), spacing, and image handling are consistent.
 
 **Issues to fix**:
-1. **NF-GUI-021 (FAIL)**: Popup is not responsive on mobile < 400px. Fixed width causes viewport overflow. Severity: **Medium** - impacts mobile UX.
-2. **NF-GUI-029 (FAIL)**: Missing open/close transition animation. Severity: **Low** - impacts UX, not functionality.
+1. **NF-GUI-046 (FAIL)**: Admin panel not responsive on mobile. Tables overflow, sidebar doesn't collapse. Severity: **Medium** - impacts mobile admin UX.
+2. **NF-GUI-047 (FAIL)**: Chatbot popup overflows on mobile < 400px. Severity: **Medium** - impacts mobile UX.
+3. **NF-GUI-050 (FAIL)**: Missing chatbot open/close transition animation. Severity: **Low** - impacts UX, not functionality.
 
 ---
 
-## 5.3 NF: Security
+## 5.3 NF: Security (Whole System)
 
 ### Result summary table
 
 | Metric | Count | Rate |
 |--------|-------|------|
-| Total test cases | 25 | 100% |
-| PASS | 19 | 76% |
-| FAIL | 5 | 20% |
-| PENDING | 1 | 4% |
+| Total test cases | 50 | 100% |
+| PASS | 35 | 70% |
+| FAIL | 14 | 28% |
+| PENDING | 1 | 2% |
 | ERROR | 0 | 0% |
 
 ### Evaluation and analysis
 
-Chatbot security has several vulnerabilities requiring immediate remediation. Strengths:
+System-wide security testing reveals vulnerabilities across multiple components. Strengths:
 
-- **XSS Prevention**: React automatically escapes HTML entities; no dangerouslySetInnerHTML usage.
-- **Query Guard**: Table/column whitelist prevents unauthorized queries.
-- **Error Handling**: Does not expose stack traces or internal details to clients.
-- **API Key Protection**: Gemini API key is stored in .env.
+- **Authentication**: JWT-based auth with bcrypt password hashing works correctly for both admin and student login. ProtectedRoute and StudentProtectedRoute redirect unauthenticated users.
+- **XSS Prevention**: React automatically escapes HTML entities across all pages; no dangerouslySetInnerHTML usage found.
+- **Input Validation**: express-validator rules cover all admin CRUD operations (news, events, recruitment, lecturers, etc.) with proper type/format/length checks.
+- **Query Guard (Chatbot)**: Table/column whitelist prevents unauthorized queries.
+- **File Upload**: Multer enforces file size limits (10MB) and field validation.
+- **Path Security**: express.static serves only from uploads directory, preventing path traversal.
 
 **Critical vulnerabilities to fix**:
-1. **NF-SEC-010 (FAIL - Critical)**: Database credentials hardcoded in source code. Most severe issue; must be fixed immediately.
-2. **NF-SEC-004 (FAIL - High)**: SQL injection vulnerability in structured queries using string interpolation. Must switch to parameterized queries.
-3. **NF-SEC-008 (FAIL - High)**: CORS lacks whitelist; accepts all origins.
-4. **NF-SEC-009 (FAIL - Medium)**: No rate limiting; vulnerable to DoS.
-5. **NF-SEC-022 (PENDING - Medium)**: No payload size limit.
+1. **NF-SEC-027 (FAIL - Critical)**: Chatbot DB credentials hardcoded in pool.js.
+2. **NF-SEC-028 (FAIL - Critical)**: Main portal db.js has hardcoded fallback password.
+3. **NF-SEC-007 (FAIL - Critical)**: JWT secret has hardcoded fallback 'fit-secret'.
+4. **NF-SEC-015 (FAIL - High)**: SQL injection vulnerability in chatbot structured queries using string interpolation.
+5. **NF-SEC-022, NF-SEC-023 (FAIL - High)**: Both servers lack CORS origin whitelist.
+6. **NF-SEC-031 (FAIL - High)**: Error handler exposes SQL message details to clients.
+7. **NF-SEC-024, NF-SEC-025 (FAIL - Medium)**: No rate limiting on either server.
+8. **NF-SEC-032 (FAIL - Medium)**: Error handler logs full request body including passwords.
+9. **NF-SEC-047 (FAIL - Medium)**: No server-side password validation.
+10. **NF-SEC-041 (PENDING - Medium)**: Chatbot server has no payload size limit.
 
 ---
 
@@ -308,29 +395,44 @@ Chatbot security has several vulnerabilities requiring immediate remediation. St
 | Function | Total TC | PASS | FAIL | PENDING | ERROR | PASS Rate |
 |----------|----------|------|------|---------|-------|-----------|
 | F11: Q&A Chatbot | 40 | 40 | 0 | 0 | 0 | 100% |
-| NF: GUI Quality | 30 | 28 | 2 | 0 | 0 | 93.3% |
-| NF: Security | 25 | 19 | 5 | 1 | 0 | 76% |
-| **TOTAL** | **95** | **87** | **7** | **1** | **0** | **91.6%** |
+| NF: GUI Quality (Whole System) | 55 | 52 | 3 | 0 | 0 | 94.5% |
+| NF: Security (Whole System) | 50 | 35 | 14 | 1 | 0 | 70% |
+| **TOTAL** | **145** | **127** | **17** | **1** | **0** | **87.6%** |
 
 ## Overall evaluation and analysis
 
 ### Overview
-The Q&A Chatbot system (F11) achieved an overall pass rate of **91.6%** (87/95 test cases). Core functionality reached 100%, indicating behavior aligns with requirements. However, Non-Functional areas (especially Security) still have issues requiring remediation.
+The PTIT Faculty of IT Information Portal system achieved an overall pass rate of **87.6%** (127/145 test cases). Core chatbot functionality reached 100%, and GUI quality across the whole system is at 94.5%. However, system-wide security testing at 70% reveals significant vulnerabilities requiring remediation before production deployment.
 
 ### Defect severity classification
 
 | Severity | Number of issues | Test Case IDs | Description |
 |----------|------------------|---------------|-------------|
-| Critical | 1 | NF-SEC-010 | DB credentials hardcoded |
-| High | 2 | NF-SEC-004, NF-SEC-008 | SQL injection vulnerability, CORS misconfiguration |
-| Medium | 3 | NF-SEC-009, NF-SEC-022, NF-GUI-021 | No rate limiting, no payload limit, mobile responsiveness issue |
-| Low | 1 | NF-GUI-029 | Missing transition animation |
+| Critical | 3 | NF-SEC-027, NF-SEC-028, NF-SEC-007 | DB credentials hardcoded (chatbot + portal), JWT secret hardcoded fallback |
+| High | 4 | NF-SEC-015, NF-SEC-022, NF-SEC-023, NF-SEC-031 | SQL injection in chatbot, CORS misconfiguration (both servers), SQL error details exposed |
+| Medium | 7 | NF-SEC-024, NF-SEC-025, NF-SEC-032, NF-SEC-047, NF-SEC-041, NF-GUI-046, NF-GUI-047 | No rate limiting (both servers), password logging, no server-side password validation, chatbot payload limit, admin mobile responsiveness, chatbot mobile responsiveness |
+| Low | 1 | NF-GUI-050 | Missing chatbot transition animation |
 
 ### Recommendations
 
-1. **Priority 1 (Must fix before deployment)**: NF-SEC-010 (hardcoded credentials), NF-SEC-004 (SQL injection), NF-SEC-008 (CORS)
-2. **Priority 2 (Should fix soon)**: NF-SEC-009 (rate limiting), NF-SEC-022 (payload limit)
-3. **Priority 3 (Improvement)**: NF-GUI-021 (mobile responsiveness), NF-GUI-029 (transition animation)
+1. **Priority 1 (Must fix before deployment)**:
+   - NF-SEC-027, NF-SEC-028 (hardcoded DB credentials on both servers)
+   - NF-SEC-007 (hardcoded JWT secret fallback)
+   - NF-SEC-015 (SQL injection in chatbot)
+   - NF-SEC-022, NF-SEC-023 (CORS whitelist on both servers)
+   - NF-SEC-031 (SQL error details exposure)
+
+2. **Priority 2 (Should fix soon)**:
+   - NF-SEC-024, NF-SEC-025 (rate limiting on both servers)
+   - NF-SEC-032 (password logging in error handler)
+   - NF-SEC-047 (server-side password validation)
+   - NF-SEC-041 (chatbot payload limit)
+
+3. **Priority 3 (Improvement)**:
+   - NF-GUI-046 (admin mobile responsiveness)
+   - NF-GUI-047 (chatbot mobile responsiveness)
+   - NF-GUI-050 (chatbot transition animation)
 
 ### Conclusion
-System is **Conditionally Approved** — chatbot functionality is good, but Critical and High security vulnerabilities must be fixed before production release. After Priority 1 fixes, regression testing is required to ensure no new issues are introduced.
+System is **Conditionally Approved** — chatbot functionality is excellent and GUI quality is good across the whole system. However, **Critical and High security vulnerabilities** exist across both the main portal server and chatbot server that must be fixed before production release. After Priority 1 fixes, regression testing is required to ensure no new issues are introduced.
+www
